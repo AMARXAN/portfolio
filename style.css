@@ -1,0 +1,399 @@
+/* ════════════════════════════════════════════
+   AMARXAN PORTFOLIO — SKOLA.MN INSPIRED
+   Clean Modern Dark Theme
+   ════════════════════════════════════════════ */
+
+:root {
+  --bg:       #0C0F1D;
+  --bg2:      #111527;
+  --card:     #141828;
+  --card2:    #1A1F35;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.12);
+  --accent:   #5B73FF;
+  --accent2:  #4557E8;
+  --accent-g: rgba(91,115,255,0.15);
+  --accent-b: rgba(91,115,255,0.08);
+  --text:     #ffffff;
+  --text-2:   rgba(255,255,255,0.6);
+  --text-3:   rgba(255,255,255,0.35);
+  --text-4:   rgba(255,255,255,0.18);
+}
+
+/* ── Base ─────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(91,115,255,0.3);
+  color: #fff;
+}
+
+/* ── Scrollbar ───────────────────────────── */
+::-webkit-scrollbar         { width: 5px; }
+::-webkit-scrollbar-track   { background: var(--bg); }
+::-webkit-scrollbar-thumb   { background: rgba(91,115,255,0.3); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ── Focus ───────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── Subtle bg gradient ──────────────────── */
+.hero-glow {
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 600px;
+  background: radial-gradient(ellipse at center, rgba(91,115,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Navbar ──────────────────────────────── */
+#navbar {
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+#navbar.scrolled {
+  background: rgba(12,15,29,0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Nav links ───────────────────────────── */
+.nav-link {
+  position: relative;
+  color: var(--text-2);
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+.nav-link:hover,
+.nav-link.active-link {
+  color: var(--text);
+}
+.nav-link:hover::after,
+.nav-link.active-link::after {
+  width: 100%;
+}
+.mobile-nav {
+  color: var(--text-2);
+  transition: color 0.2s;
+}
+.mobile-nav:hover,
+.mobile-nav.active-link {
+  color: var(--text);
+}
+
+/* ── Hamburger ───────────────────────────── */
+#hamburger span {
+  transition: all 0.3s ease;
+  display: block;
+}
+#hamburger.open span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+#hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+#hamburger.open span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg) scaleX(1.67);
+}
+
+/* ── Buttons ─────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 24px rgba(91,115,255,0.25);
+}
+.btn-primary:hover {
+  background: var(--accent2);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 30px rgba(91,115,255,0.35);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 0.875rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 10px;
+  border: 1px solid var(--border2);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.btn-secondary:hover {
+  color: var(--text);
+  border-color: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.05);
+}
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-3);
+  font-size: 0.8rem;
+  padding: 0.55rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover {
+  color: var(--text-2);
+  border-color: var(--border2);
+}
+
+/* ── Cards ───────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.card:hover {
+  border-color: rgba(91,115,255,0.3);
+  box-shadow: 0 8px 40px rgba(91,115,255,0.1);
+}
+
+/* ── Section header ──────────────────────── */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-b);
+  border: 1px solid rgba(91,115,255,0.2);
+  padding: 0.3rem 0.8rem;
+  border-radius: 100px;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Skill tabs ──────────────────────────── */
+.skill-tab {
+  color: var(--text-3);
+  border: 1px solid var(--border);
+  background: transparent;
+  transition: all 0.2s;
+}
+.skill-tab.active,
+.skill-tab:hover {
+  color: var(--accent);
+  border-color: rgba(91,115,255,0.4);
+  background: var(--accent-b);
+}
+
+/* ── Filter buttons ──────────────────────── */
+.filter-btn {
+  color: var(--text-3);
+  border: 1px solid var(--border);
+  background: transparent;
+  transition: all 0.2s;
+}
+.filter-btn.active,
+.filter-btn:hover {
+  color: var(--accent);
+  border-color: rgba(91,115,255,0.4);
+  background: var(--accent-b);
+}
+
+/* ── Tech tags ───────────────────────────── */
+.tech-tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  letter-spacing: 0.02em;
+}
+
+/* ── Social buttons ──────────────────────── */
+.social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  color: var(--text-3);
+  background: transparent;
+  transition: all 0.2s ease;
+}
+.social-btn:hover {
+  color: var(--text);
+  border-color: rgba(91,115,255,0.4);
+  background: var(--accent-b);
+}
+
+/* ── Project card ────────────────────────── */
+.project-card {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.project-card.hidden-card {
+  display: none;
+}
+
+/* ── Skill bar ───────────────────────────── */
+.skill-bar {
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Reveal on scroll ────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Avatar gradient badge ───────────────── */
+.avatar-badge {
+  background: linear-gradient(135deg, var(--accent) 0%, #9b6cf5 100%);
+}
+
+/* ── Toast ───────────────────────────────── */
+#toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: var(--card2);
+  border: 1px solid rgba(91,115,255,0.35);
+  color: var(--text);
+  font-size: 0.82rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 12px;
+  transform: translateY(80px);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 9999;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+#toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ── Counter (hero stats) ────────────────── */
+.stat-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* ── Form inputs ─────────────────────────── */
+.form-input {
+  display: block;
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 1rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-family: 'Inter', sans-serif;
+  transition: border-color 0.2s;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-input::placeholder { color: var(--text-4); }
+.form-input:focus { border-color: rgba(91,115,255,0.5); }
+
+/* ── Active status dot ───────────────────── */
+@keyframes status-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.6); }
+  50%       { box-shadow: 0 0 0 4px rgba(74,222,128,0); }
+}
+.status-dot {
+  animation: status-pulse 2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+/* ── Fade up ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up-1 { animation: fadeUp 0.6s ease 0.1s both; }
+.fade-up-2 { animation: fadeUp 0.6s ease 0.25s both; }
+.fade-up-3 { animation: fadeUp 0.6s ease 0.4s both; }
+.fade-up-4 { animation: fadeUp 0.6s ease 0.55s both; }
+.fade-up-5 { animation: fadeUp 0.6s ease 0.7s both; }
+
+/* ── Gradient text ───────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #ffffff 0%, rgba(91,115,255,0.9) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Hero preview card ───────────────────── */
+.preview-card {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
+  transform: perspective(1000px) rotateY(-5deg) rotateX(3deg);
+  transition: transform 0.5s ease;
+}
+.preview-card:hover {
+  transform: perspective(1000px) rotateY(-2deg) rotateX(1deg);
+}
+
+/* ── Divider ─────────────────────────────── */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border2), transparent);
+}
+
+/* ── Timeline ────────────────────────────── */
+.timeline-line {
+  background: linear-gradient(to bottom, rgba(91,115,255,0.4), rgba(91,115,255,0.1), transparent);
+}
+
+/* ── Mobile adjustments ──────────────────── */
+@media (max-width: 768px) {
+  .preview-card {
+    transform: none;
+  }
+}
