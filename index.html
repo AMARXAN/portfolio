@@ -4,7 +4,58 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AMARXAN — Freelance Developer</title>
-  <meta name="description" content="AMARXAN – Freelance Developer based in Ulaanbaatar, Mongolia. Building fast, modern web applications." />
+
+  <!-- ── Primary SEO ─────────────────────────── -->
+  <meta name="description" content="AMARXAN – Freelance Developer based in Ulaanbaatar, Mongolia. Building fast, modern, scalable web & mobile applications with React, Next.js and Node.js." />
+  <meta name="keywords" content="AMARXAN, freelance developer, web developer Mongolia, React, Next.js, Node.js, Ulaanbaatar, full-stack developer" />
+  <meta name="author" content="AMARXAN" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0C0F1D" />
+  <link rel="canonical" href="https://amarxan.dev/" />
+
+  <!-- ── Open Graph ──────────────────────────── -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://amarxan.dev/" />
+  <meta property="og:title" content="AMARXAN — Freelance Developer" />
+  <meta property="og:description" content="Building fast, modern, scalable web & mobile applications. From idea to deployment." />
+  <meta property="og:site_name" content="AMARXAN Portfolio" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="mn_MN" />
+
+  <!-- ── Twitter ─────────────────────────────── -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AMARXAN — Freelance Developer" />
+  <meta name="twitter:description" content="Building fast, modern, scalable web & mobile applications. From idea to deployment." />
+
+  <!-- ── Favicon (inline SVG) ────────────────── -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235B73FF'/><text x='50' y='70' font-size='62' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>A</text></svg>" />
+
+  <!-- ── Structured data (JSON-LD) ───────────── -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "AMARXAN",
+    "jobTitle": "Freelance Developer",
+    "url": "https://amarxan.dev/",
+    "email": "amarxan002@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Ulaanbaatar", "addressCountry": "Mongolia" },
+    "knowsAbout": ["React", "Next.js", "Node.js", "TypeScript", "Web Development"]
+  }
+  </script>
+
+  <!-- ── Set theme before paint (no flash) ───── -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light') document.documentElement.setAttribute('data-theme', 'light');
+        var l = localStorage.getItem('lang');
+        if (l) document.documentElement.setAttribute('lang', l);
+      } catch (e) {}
+    })();
+  </script>
+
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -35,6 +86,30 @@
 <body class="bg-[#0C0F1D] text-white font-sans overflow-x-hidden">
 
   <!-- ═══════════════════════════════════════════
+       (19) ACCESSIBILITY — skip link
+  ═══════════════════════════════════════════ -->
+  <a href="#hero" class="skip-link">Skip to content</a>
+
+  <!-- ═══════════════════════════════════════════
+       (5) PRELOADER
+  ═══════════════════════════════════════════ -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-logo">A</div>
+    <div class="preloader-bar"><span></span></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       (4) SCROLL PROGRESS BAR
+  ═══════════════════════════════════════════ -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+       (6) CUSTOM CURSOR
+  ═══════════════════════════════════════════ -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
        NAV
   ═══════════════════════════════════════════ -->
   <nav id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
@@ -47,16 +122,29 @@
 
       <!-- Desktop nav -->
       <ul class="hidden md:flex items-center gap-8 text-sm">
-        <li><a href="#about"        class="nav-link">About</a></li>
-        <li><a href="#skills"       class="nav-link">Skills</a></li>
-        <li><a href="#projects"     class="nav-link">Projects</a></li>
-        <li><a href="#experience"   class="nav-link">Experience</a></li>
-        <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+        <li><a href="#about"        class="nav-link" data-i18n="nav.about">About</a></li>
+        <li><a href="#skills"       class="nav-link" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects"     class="nav-link" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#experience"   class="nav-link" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#blog"         class="nav-link" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="#testimonials" class="nav-link" data-i18n="nav.reviews">Reviews</a></li>
       </ul>
 
-      <!-- CTA + hamburger -->
-      <div class="flex items-center gap-3">
-        <a href="#contact" class="hidden md:inline-flex btn-primary text-sm">
+      <!-- CTA + toggles + hamburger -->
+      <div class="flex items-center gap-2.5">
+
+        <!-- (2) Language toggle -->
+        <button id="lang-toggle" class="icon-btn text-xs font-semibold" aria-label="Switch language" title="Switch language">
+          <span id="lang-label">EN</span>
+        </button>
+
+        <!-- (1) Theme toggle -->
+        <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme" title="Toggle light / dark">
+          <svg class="theme-icon-moon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          <svg class="theme-icon-sun w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        </button>
+
+        <a href="#contact" class="hidden md:inline-flex btn-primary text-sm" data-i18n="nav.hire">
           Hire Me
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
         </a>
@@ -71,12 +159,13 @@
     <!-- Mobile menu -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-white/5 px-6 py-5 bg-[#0C0F1D]">
       <ul class="flex flex-col gap-5 text-sm">
-        <li><a href="#about"        class="mobile-nav block">About</a></li>
-        <li><a href="#skills"       class="mobile-nav block">Skills</a></li>
-        <li><a href="#projects"     class="mobile-nav block">Projects</a></li>
-        <li><a href="#experience"   class="mobile-nav block">Experience</a></li>
-        <li><a href="#testimonials" class="mobile-nav block">Reviews</a></li>
-        <li><a href="#contact"      class="btn-primary inline-flex justify-center mt-2">Hire Me →</a></li>
+        <li><a href="#about"        class="mobile-nav block" data-i18n="nav.about">About</a></li>
+        <li><a href="#skills"       class="mobile-nav block" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects"     class="mobile-nav block" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#experience"   class="mobile-nav block" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#blog"         class="mobile-nav block" data-i18n="nav.blog">Blog</a></li>
+        <li><a href="#testimonials" class="mobile-nav block" data-i18n="nav.reviews">Reviews</a></li>
+        <li><a href="#contact"      class="btn-primary inline-flex justify-center mt-2" data-i18n="nav.hire">Hire Me →</a></li>
       </ul>
     </div>
   </nav>
@@ -101,9 +190,14 @@
           </div>
 
           <h1 class="fade-up-2 text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight mb-6">
-            <span class="block text-white">Building the</span>
-            <span class="block gradient-text">web of tomorrow</span>
+            <span class="block text-white" data-i18n="hero.line1">Building the</span>
+            <span class="block gradient-text" data-i18n="hero.line2">web of tomorrow</span>
           </h1>
+
+          <!-- (7) Typing animation -->
+          <p class="fade-up-2 text-base md:text-lg font-medium text-[rgba(255,255,255,0.7)] mb-5 h-7">
+            <span class="text-[#5B73FF]">&lt;</span><span id="typed-text"></span><span id="typed-caret" class="typed-caret">|</span><span class="text-[#5B73FF]"> /&gt;</span>
+          </p>
 
           <p class="fade-up-3 text-[rgba(255,255,255,0.55)] text-lg leading-relaxed max-w-lg mb-10">
             I'm <span class="text-white font-semibold">AMARXAN</span> — a freelance developer crafting fast, modern, and scalable web applications. From idea to deployment.
@@ -210,10 +304,10 @@
   <section id="about" class="py-28 px-6">
     <div class="max-w-6xl mx-auto">
       <div class="reveal mb-4">
-        <span class="section-tag">About Me</span>
+        <span class="section-tag" data-i18n="about.tag">About Me</span>
       </div>
       <div class="reveal mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Who I am</h2>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight" data-i18n="about.title">Who I am</h2>
       </div>
 
       <div class="grid md:grid-cols-2 gap-12 items-center">
@@ -292,18 +386,40 @@
             When I'm not coding, I'm exploring new technologies, contributing to open-source, or mentoring junior developers in the local tech community.
           </p>
 
-          <!-- Tech logos row -->
+          <!-- Tech logos row — (16) animated tech-stack icons -->
           <div class="pt-4">
-            <p class="text-xs text-[rgba(255,255,255,0.25)] uppercase tracking-widest mb-4 font-medium">My stack</p>
+            <p class="text-xs text-[rgba(255,255,255,0.25)] uppercase tracking-widest mb-4 font-medium" data-i18n="about.stack">My stack</p>
             <div class="flex flex-wrap gap-2">
-              <span class="tech-tag">React</span>
-              <span class="tech-tag">Next.js</span>
-              <span class="tech-tag">TypeScript</span>
-              <span class="tech-tag">Node.js</span>
-              <span class="tech-tag">Tailwind CSS</span>
-              <span class="tech-tag">PostgreSQL</span>
-              <span class="tech-tag">MongoDB</span>
-              <span class="tech-tag">Docker</span>
+              <span class="tech-tag tech-tag-pop">⚛️ React</span>
+              <span class="tech-tag tech-tag-pop">▲ Next.js</span>
+              <span class="tech-tag tech-tag-pop">🟦 TypeScript</span>
+              <span class="tech-tag tech-tag-pop">🟢 Node.js</span>
+              <span class="tech-tag tech-tag-pop">🎨 Tailwind CSS</span>
+              <span class="tech-tag tech-tag-pop">🐘 PostgreSQL</span>
+              <span class="tech-tag tech-tag-pop">🍃 MongoDB</span>
+              <span class="tech-tag tech-tag-pop">🐳 Docker</span>
+            </div>
+          </div>
+
+          <!-- (15) GitHub stats -->
+          <div class="pt-4">
+            <p class="text-xs text-[rgba(255,255,255,0.25)] uppercase tracking-widest mb-4 font-medium flex items-center gap-2">
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+              <span data-i18n="about.github">GitHub Activity</span>
+            </p>
+            <div id="github-stats" class="grid grid-cols-3 gap-3" data-username="amarxan">
+              <div class="text-center p-3 bg-[rgba(255,255,255,0.03)] rounded-xl border border-[rgba(255,255,255,0.05)]">
+                <div id="gh-repos" class="text-lg font-bold text-white">—</div>
+                <div class="text-[10px] text-[rgba(255,255,255,0.3)] mt-1">Repos</div>
+              </div>
+              <div class="text-center p-3 bg-[rgba(255,255,255,0.03)] rounded-xl border border-[rgba(255,255,255,0.05)]">
+                <div id="gh-followers" class="text-lg font-bold text-white">—</div>
+                <div class="text-[10px] text-[rgba(255,255,255,0.3)] mt-1">Followers</div>
+              </div>
+              <div class="text-center p-3 bg-[rgba(255,255,255,0.03)] rounded-xl border border-[rgba(255,255,255,0.05)]">
+                <div id="gh-following" class="text-lg font-bold text-white">—</div>
+                <div class="text-[10px] text-[rgba(255,255,255,0.3)] mt-1">Following</div>
+              </div>
             </div>
           </div>
         </div>
@@ -317,10 +433,10 @@
   <section id="skills" class="py-28 px-6 bg-[#111527]">
     <div class="max-w-6xl mx-auto">
       <div class="reveal mb-4">
-        <span class="section-tag">Tech Stack</span>
+        <span class="section-tag" data-i18n="skills.tag">Tech Stack</span>
       </div>
       <div class="reveal mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Skills & Tools</h2>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight" data-i18n="skills.title">Skills &amp; Tools</h2>
       </div>
 
       <!-- Tabs -->
@@ -494,23 +610,37 @@
   <section id="projects" class="py-28 px-6">
     <div class="max-w-6xl mx-auto">
       <div class="reveal mb-4">
-        <span class="section-tag">Work</span>
+        <span class="section-tag" data-i18n="projects.tag">Work</span>
       </div>
       <div class="reveal mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Featured Projects</h2>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight" data-i18n="projects.title">Featured Projects</h2>
       </div>
 
-      <!-- Filter -->
-      <div class="flex flex-wrap gap-2 mb-10 reveal">
-        <button class="filter-btn text-xs px-4 py-1.5 rounded-lg transition-all active" data-filter="all">All</button>
-        <button class="filter-btn text-xs px-4 py-1.5 rounded-lg transition-all" data-filter="web">Web App</button>
-        <button class="filter-btn text-xs px-4 py-1.5 rounded-lg transition-all" data-filter="api">API / Backend</button>
-        <button class="filter-btn text-xs px-4 py-1.5 rounded-lg transition-all" data-filter="mobile">Mobile</button>
+      <!-- Filter + (10) Search -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 reveal">
+        <div class="flex flex-wrap gap-2">
+          <button class="filter-btn text-xs px-4 py-1.5 rounded-lg transition-all active" data-filter="all" data-i18n="filter.all">All</button>
+          <button class="filter-btn text-xs px-4 py-1.5 rounded-lg transition-all" data-filter="web">Web App</button>
+          <button class="filter-btn text-xs px-4 py-1.5 rounded-lg transition-all" data-filter="api">API / Backend</button>
+          <button class="filter-btn text-xs px-4 py-1.5 rounded-lg transition-all" data-filter="mobile">Mobile</button>
+        </div>
+        <div class="relative md:w-64">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-[rgba(255,255,255,0.3)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="project-search" type="text" placeholder="Search projects..." aria-label="Search projects" class="form-input !pl-9 !py-2 text-sm" />
+        </div>
       </div>
+
+      <!-- No results message -->
+      <p id="no-projects" class="hidden text-center text-[rgba(255,255,255,0.4)] py-10">No projects match your search.</p>
 
       <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
 
-        <div class="project-card group" data-type="web">
+        <div class="project-card group" data-type="web"
+             data-title="E-Commerce Platform" data-emoji="🛒" data-badge="Web App"
+             data-tags="Next.js,TypeScript,MongoDB,Stripe"
+             data-year="2024" data-role="Full-Stack Developer"
+             data-desc="A full-stack e-commerce solution featuring real-time inventory management, secure Stripe payments, a powerful admin dashboard, order tracking, and a blazing-fast storefront built with server-side rendering for SEO."
+             data-live="#" data-github="#">
           <div class="card flex flex-col h-full overflow-hidden hover:scale-[1.01] transition-transform">
             <div class="h-40 bg-gradient-to-br from-[#1A1F35] to-[#0C0F1D] flex items-center justify-center border-b border-[rgba(255,255,255,0.05)] relative">
               <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🛒</span>
@@ -525,14 +655,19 @@
                 <span class="tech-tag">Next.js</span><span class="tech-tag">TypeScript</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Stripe</span>
               </div>
               <div class="flex gap-2.5">
-                <a href="#" class="flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Live Demo →</a>
+                <button class="project-details-btn flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Details →</button>
                 <a href="#" class="flex-1 text-center text-xs font-medium py-2 border border-[rgba(255,255,255,0.08)] text-[rgba(255,255,255,0.4)] rounded-lg hover:border-[rgba(255,255,255,0.18)] hover:text-[rgba(255,255,255,0.7)] transition-colors">GitHub →</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="project-card group" data-type="api">
+        <div class="project-card group" data-type="api"
+             data-title="Auth Microservice" data-emoji="🔐" data-badge="API"
+             data-tags="Node.js,Express,PostgreSQL,Redis"
+             data-year="2023" data-role="Backend Engineer"
+             data-desc="A production-grade JWT authentication microservice with OAuth2 social login, role-based access control (RBAC), refresh-token rotation, Redis-backed rate limiting, and full audit logging. Battle-tested under 10k req/s."
+             data-live="#" data-github="#">
           <div class="card flex flex-col h-full overflow-hidden hover:scale-[1.01] transition-transform">
             <div class="h-40 bg-gradient-to-br from-[#1A1F35] to-[#0C0F1D] flex items-center justify-center border-b border-[rgba(255,255,255,0.05)] relative">
               <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🔐</span>
@@ -547,14 +682,19 @@
                 <span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Redis</span>
               </div>
               <div class="flex gap-2.5">
-                <a href="#" class="flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Live Demo →</a>
+                <button class="project-details-btn flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Details →</button>
                 <a href="#" class="flex-1 text-center text-xs font-medium py-2 border border-[rgba(255,255,255,0.08)] text-[rgba(255,255,255,0.4)] rounded-lg hover:border-[rgba(255,255,255,0.18)] hover:text-[rgba(255,255,255,0.7)] transition-colors">GitHub →</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="project-card group" data-type="web">
+        <div class="project-card group" data-type="web"
+             data-title="Analytics Dashboard" data-emoji="📊" data-badge="Web App"
+             data-tags="React,Chart.js,GraphQL,Firebase"
+             data-year="2024" data-role="Frontend Lead"
+             data-desc="A real-time analytics dashboard with live data visualization, drag-and-drop custom widgets, CSV/PDF export, and granular date-range filtering. Powered by GraphQL subscriptions for instant updates across devices."
+             data-live="#" data-github="#">
           <div class="card flex flex-col h-full overflow-hidden hover:scale-[1.01] transition-transform">
             <div class="h-40 bg-gradient-to-br from-[#1A1F35] to-[#0C0F1D] flex items-center justify-center border-b border-[rgba(255,255,255,0.05)] relative">
               <span class="text-5xl group-hover:scale-110 transition-transform duration-300">📊</span>
@@ -569,14 +709,19 @@
                 <span class="tech-tag">React</span><span class="tech-tag">Chart.js</span><span class="tech-tag">GraphQL</span><span class="tech-tag">Firebase</span>
               </div>
               <div class="flex gap-2.5">
-                <a href="#" class="flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Live Demo →</a>
+                <button class="project-details-btn flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Details →</button>
                 <a href="#" class="flex-1 text-center text-xs font-medium py-2 border border-[rgba(255,255,255,0.08)] text-[rgba(255,255,255,0.4)] rounded-lg hover:border-[rgba(255,255,255,0.18)] hover:text-[rgba(255,255,255,0.7)] transition-colors">GitHub →</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="project-card group" data-type="mobile">
+        <div class="project-card group" data-type="mobile"
+             data-title="Task Manager App" data-emoji="📱" data-badge="Mobile"
+             data-tags="React Native,TypeScript,SQLite"
+             data-year="2023" data-role="Mobile Developer"
+             data-desc="A cross-platform mobile task manager with offline-first sync, push notifications, recurring tasks, and real-time team collaboration. Built with React Native and a local SQLite cache that reconciles seamlessly when back online."
+             data-live="#" data-github="#">
           <div class="card flex flex-col h-full overflow-hidden hover:scale-[1.01] transition-transform">
             <div class="h-40 bg-gradient-to-br from-[#1A1F35] to-[#0C0F1D] flex items-center justify-center border-b border-[rgba(255,255,255,0.05)] relative">
               <span class="text-5xl group-hover:scale-110 transition-transform duration-300">📱</span>
@@ -591,14 +736,19 @@
                 <span class="tech-tag">React Native</span><span class="tech-tag">TypeScript</span><span class="tech-tag">SQLite</span>
               </div>
               <div class="flex gap-2.5">
-                <a href="#" class="flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Live Demo →</a>
+                <button class="project-details-btn flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Details →</button>
                 <a href="#" class="flex-1 text-center text-xs font-medium py-2 border border-[rgba(255,255,255,0.08)] text-[rgba(255,255,255,0.4)] rounded-lg hover:border-[rgba(255,255,255,0.18)] hover:text-[rgba(255,255,255,0.7)] transition-colors">GitHub →</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="project-card group" data-type="web">
+        <div class="project-card group" data-type="web"
+             data-title="SaaS Landing Builder" data-emoji="🌐" data-badge="Web App"
+             data-tags="Next.js,Tailwind,Prisma,Vercel"
+             data-year="2025" data-role="Founder & Engineer"
+             data-desc="A drag-and-drop landing page builder with built-in A/B testing, analytics integration, reusable component blocks, and one-click deploy to Vercel. Includes a template marketplace and team workspaces."
+             data-live="#" data-github="#">
           <div class="card flex flex-col h-full overflow-hidden hover:scale-[1.01] transition-transform">
             <div class="h-40 bg-gradient-to-br from-[#1A1F35] to-[#0C0F1D] flex items-center justify-center border-b border-[rgba(255,255,255,0.05)] relative">
               <span class="text-5xl group-hover:scale-110 transition-transform duration-300">🌐</span>
@@ -613,7 +763,7 @@
                 <span class="tech-tag">Next.js</span><span class="tech-tag">Tailwind</span><span class="tech-tag">Prisma</span><span class="tech-tag">Vercel</span>
               </div>
               <div class="flex gap-2.5">
-                <a href="#" class="flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Live Demo →</a>
+                <button class="project-details-btn flex-1 text-center text-xs font-medium py-2 bg-[rgba(91,115,255,0.1)] border border-[rgba(91,115,255,0.2)] text-[#5B73FF] rounded-lg hover:bg-[rgba(91,115,255,0.18)] transition-colors">Details →</button>
                 <a href="#" class="flex-1 text-center text-xs font-medium py-2 border border-[rgba(255,255,255,0.08)] text-[rgba(255,255,255,0.4)] rounded-lg hover:border-[rgba(255,255,255,0.18)] hover:text-[rgba(255,255,255,0.7)] transition-colors">GitHub →</a>
               </div>
             </div>
@@ -630,10 +780,10 @@
   <section id="experience" class="py-28 px-6 bg-[#111527]">
     <div class="max-w-4xl mx-auto">
       <div class="reveal mb-4">
-        <span class="section-tag">Background</span>
+        <span class="section-tag" data-i18n="exp.tag">Background</span>
       </div>
       <div class="reveal mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Experience & Education</h2>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight" data-i18n="exp.title">Experience &amp; Education</h2>
       </div>
 
       <div class="relative">
@@ -701,6 +851,115 @@
   </section>
 
   <!-- ═══════════════════════════════════════════
+       (14) CERTIFICATES
+  ═══════════════════════════════════════════ -->
+  <section id="certificates" class="py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-4">
+        <span class="section-tag" data-i18n="certs.tag">Credentials</span>
+      </div>
+      <div class="reveal mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight" data-i18n="certs.title">Certificates</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+
+        <div class="card p-6 flex flex-col gap-4 hover:scale-[1.02] transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-[rgba(91,115,255,0.1)] flex items-center justify-center text-2xl">📜</div>
+          <div>
+            <h3 class="font-semibold text-white text-sm leading-snug">Meta Front-End Developer</h3>
+            <p class="text-[rgba(255,255,255,0.4)] text-xs mt-1">Coursera · 2023</p>
+          </div>
+          <span class="text-[10px] text-[#4ade80] bg-[rgba(74,222,128,0.08)] border border-[rgba(74,222,128,0.15)] rounded-full px-2.5 py-0.5 self-start">Verified</span>
+        </div>
+
+        <div class="card p-6 flex flex-col gap-4 hover:scale-[1.02] transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-[rgba(91,115,255,0.1)] flex items-center justify-center text-2xl">☁️</div>
+          <div>
+            <h3 class="font-semibold text-white text-sm leading-snug">AWS Certified Developer</h3>
+            <p class="text-[rgba(255,255,255,0.4)] text-xs mt-1">Amazon · 2023</p>
+          </div>
+          <span class="text-[10px] text-[#4ade80] bg-[rgba(74,222,128,0.08)] border border-[rgba(74,222,128,0.15)] rounded-full px-2.5 py-0.5 self-start">Verified</span>
+        </div>
+
+        <div class="card p-6 flex flex-col gap-4 hover:scale-[1.02] transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-[rgba(91,115,255,0.1)] flex items-center justify-center text-2xl">⚛️</div>
+          <div>
+            <h3 class="font-semibold text-white text-sm leading-snug">Advanced React</h3>
+            <p class="text-[rgba(255,255,255,0.4)] text-xs mt-1">Scrimba · 2022</p>
+          </div>
+          <span class="text-[10px] text-[#4ade80] bg-[rgba(74,222,128,0.08)] border border-[rgba(74,222,128,0.15)] rounded-full px-2.5 py-0.5 self-start">Verified</span>
+        </div>
+
+        <div class="card p-6 flex flex-col gap-4 hover:scale-[1.02] transition-transform">
+          <div class="w-11 h-11 rounded-xl bg-[rgba(91,115,255,0.1)] flex items-center justify-center text-2xl">🗄️</div>
+          <div>
+            <h3 class="font-semibold text-white text-sm leading-snug">MongoDB for Developers</h3>
+            <p class="text-[rgba(255,255,255,0.4)] text-xs mt-1">MongoDB University · 2022</p>
+          </div>
+          <span class="text-[10px] text-[#4ade80] bg-[rgba(74,222,128,0.08)] border border-[rgba(74,222,128,0.15)] rounded-full px-2.5 py-0.5 self-start">Verified</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       (13) BLOG / ARTICLES
+  ═══════════════════════════════════════════ -->
+  <section id="blog" class="py-28 px-6 bg-[#111527]">
+    <div class="max-w-6xl mx-auto">
+      <div class="reveal mb-4">
+        <span class="section-tag" data-i18n="blog.tag">Writing</span>
+      </div>
+      <div class="reveal mb-16 flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight" data-i18n="blog.title">Latest Articles</h2>
+        <a href="#" class="text-sm text-[#5B73FF] hover:underline" data-i18n="blog.all">View all posts →</a>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5 reveal">
+
+        <a href="#" class="card flex flex-col overflow-hidden group hover:scale-[1.01] transition-transform">
+          <div class="h-36 bg-gradient-to-br from-[#1A1F35] to-[#0C0F1D] flex items-center justify-center text-4xl border-b border-[rgba(255,255,255,0.05)]">⚡</div>
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-center gap-2 text-[10px] text-[rgba(255,255,255,0.35)] mb-3">
+              <span class="text-[#5B73FF]">Performance</span><span>·</span><span>5 min read</span><span>·</span><span>Mar 2025</span>
+            </div>
+            <h3 class="font-semibold text-white mb-2 group-hover:text-[#5B73FF] transition-colors leading-snug">Optimizing Next.js for Core Web Vitals</h3>
+            <p class="text-[rgba(255,255,255,0.45)] text-sm leading-relaxed flex-1">Practical techniques to hit a perfect Lighthouse score: image optimization, code-splitting, and edge rendering.</p>
+            <span class="text-xs text-[#5B73FF] mt-4 group-hover:gap-2 inline-flex items-center gap-1 transition-all">Read more →</span>
+          </div>
+        </a>
+
+        <a href="#" class="card flex flex-col overflow-hidden group hover:scale-[1.01] transition-transform">
+          <div class="h-36 bg-gradient-to-br from-[#1A1F35] to-[#0C0F1D] flex items-center justify-center text-4xl border-b border-[rgba(255,255,255,0.05)]">🧩</div>
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-center gap-2 text-[10px] text-[rgba(255,255,255,0.35)] mb-3">
+              <span class="text-[#5B73FF]">Architecture</span><span>·</span><span>8 min read</span><span>·</span><span>Feb 2025</span>
+            </div>
+            <h3 class="font-semibold text-white mb-2 group-hover:text-[#5B73FF] transition-colors leading-snug">Designing Scalable Microservices</h3>
+            <p class="text-[rgba(255,255,255,0.45)] text-sm leading-relaxed flex-1">Lessons learned building event-driven backends that gracefully handle millions of requests per day.</p>
+            <span class="text-xs text-[#5B73FF] mt-4 group-hover:gap-2 inline-flex items-center gap-1 transition-all">Read more →</span>
+          </div>
+        </a>
+
+        <a href="#" class="card flex flex-col overflow-hidden group hover:scale-[1.01] transition-transform">
+          <div class="h-36 bg-gradient-to-br from-[#1A1F35] to-[#0C0F1D] flex items-center justify-center text-4xl border-b border-[rgba(255,255,255,0.05)]">🎨</div>
+          <div class="p-5 flex flex-col flex-1">
+            <div class="flex items-center gap-2 text-[10px] text-[rgba(255,255,255,0.35)] mb-3">
+              <span class="text-[#5B73FF]">CSS</span><span>·</span><span>6 min read</span><span>·</span><span>Jan 2025</span>
+            </div>
+            <h3 class="font-semibold text-white mb-2 group-hover:text-[#5B73FF] transition-colors leading-snug">Modern CSS You're Not Using Yet</h3>
+            <p class="text-[rgba(255,255,255,0.45)] text-sm leading-relaxed flex-1">Container queries, :has(), subgrid and more — the new CSS features that change how we build layouts.</p>
+            <span class="text-xs text-[#5B73FF] mt-4 group-hover:gap-2 inline-flex items-center gap-1 transition-all">Read more →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
        TESTIMONIALS
   ═══════════════════════════════════════════ -->
   <section id="testimonials" class="py-28 px-6">
@@ -708,55 +967,82 @@
       <div class="reveal mb-4">
         <span class="section-tag">Testimonials</span>
       </div>
-      <div class="reveal mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">What Clients Say</h2>
+      <div class="reveal mb-16 flex flex-wrap items-end justify-between gap-4">
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight" data-i18n="reviews.title">What Clients Say</h2>
+        <!-- (12) Carousel controls -->
+        <div class="flex gap-2">
+          <button id="t-prev" class="icon-btn" aria-label="Previous testimonial">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button id="t-next" class="icon-btn" aria-label="Next testimonial">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-5 reveal">
+      <!-- (12) Testimonials carousel -->
+      <div id="t-carousel" class="reveal">
+        <div id="t-track" class="t-track">
 
-        <div class="card p-6 flex flex-col gap-5 hover:scale-[1.02] transition-transform">
-          <!-- Stars -->
-          <div class="flex gap-0.5 text-[#f59e0b] text-sm">★★★★★</div>
-          <p class="text-[rgba(255,255,255,0.55)] text-sm leading-relaxed flex-1">
-            "AMARXAN delivered a stunning e-commerce site ahead of schedule. The code quality was exceptional and the performance improvements were beyond what we expected."
-          </p>
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl avatar-badge flex items-center justify-center text-sm font-bold text-white">S</div>
-            <div>
-              <div class="font-semibold text-white text-sm">Sarah K.</div>
-              <div class="text-[rgba(255,255,255,0.35)] text-xs">CEO, RetailTech Inc.</div>
+          <div class="t-slide">
+            <div class="card p-6 flex flex-col gap-5 h-full">
+              <div class="flex gap-0.5 text-[#f59e0b] text-sm">★★★★★</div>
+              <p class="text-[rgba(255,255,255,0.55)] text-sm leading-relaxed flex-1">"AMARXAN delivered a stunning e-commerce site ahead of schedule. The code quality was exceptional and the performance improvements were beyond what we expected."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl avatar-badge flex items-center justify-center text-sm font-bold text-white">S</div>
+                <div><div class="font-semibold text-white text-sm">Sarah K.</div><div class="text-[rgba(255,255,255,0.35)] text-xs">CEO, RetailTech Inc.</div></div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="card p-6 flex flex-col gap-5 hover:scale-[1.02] transition-transform">
-          <div class="flex gap-0.5 text-[#f59e0b] text-sm">★★★★★</div>
-          <p class="text-[rgba(255,255,255,0.55)] text-sm leading-relaxed flex-1">
-            "Incredible attention to detail and great communication throughout the project. Our API performance improved by 3x after AMARXAN refactored the backend architecture."
-          </p>
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl avatar-badge flex items-center justify-center text-sm font-bold text-white">M</div>
-            <div>
-              <div class="font-semibold text-white text-sm">Marcus T.</div>
-              <div class="text-[rgba(255,255,255,0.35)] text-xs">CTO, DataFlow Labs</div>
+          <div class="t-slide">
+            <div class="card p-6 flex flex-col gap-5 h-full">
+              <div class="flex gap-0.5 text-[#f59e0b] text-sm">★★★★★</div>
+              <p class="text-[rgba(255,255,255,0.55)] text-sm leading-relaxed flex-1">"Incredible attention to detail and great communication throughout the project. Our API performance improved by 3x after AMARXAN refactored the backend architecture."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl avatar-badge flex items-center justify-center text-sm font-bold text-white">M</div>
+                <div><div class="font-semibold text-white text-sm">Marcus T.</div><div class="text-[rgba(255,255,255,0.35)] text-xs">CTO, DataFlow Labs</div></div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="card p-6 flex flex-col gap-5 hover:scale-[1.02] transition-transform">
-          <div class="flex gap-0.5 text-[#f59e0b] text-sm">★★★★★</div>
-          <p class="text-[rgba(255,255,255,0.55)] text-sm leading-relaxed flex-1">
-            "Professional, talented, and delivers what he promises. Will definitely hire again. The dashboard he built became the core product our investors loved."
-          </p>
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl avatar-badge flex items-center justify-center text-sm font-bold text-white">A</div>
-            <div>
-              <div class="font-semibold text-white text-sm">Aisha N.</div>
-              <div class="text-[rgba(255,255,255,0.35)] text-xs">Founder, StartupHub</div>
+          <div class="t-slide">
+            <div class="card p-6 flex flex-col gap-5 h-full">
+              <div class="flex gap-0.5 text-[#f59e0b] text-sm">★★★★★</div>
+              <p class="text-[rgba(255,255,255,0.55)] text-sm leading-relaxed flex-1">"Professional, talented, and delivers what he promises. Will definitely hire again. The dashboard he built became the core product our investors loved."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl avatar-badge flex items-center justify-center text-sm font-bold text-white">A</div>
+                <div><div class="font-semibold text-white text-sm">Aisha N.</div><div class="text-[rgba(255,255,255,0.35)] text-xs">Founder, StartupHub</div></div>
+              </div>
             </div>
           </div>
+
+          <div class="t-slide">
+            <div class="card p-6 flex flex-col gap-5 h-full">
+              <div class="flex gap-0.5 text-[#f59e0b] text-sm">★★★★★</div>
+              <p class="text-[rgba(255,255,255,0.55)] text-sm leading-relaxed flex-1">"Working with AMARXAN was effortless. He understood our vision instantly and shipped a polished product that our users absolutely love. Highly recommended."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl avatar-badge flex items-center justify-center text-sm font-bold text-white">D</div>
+                <div><div class="font-semibold text-white text-sm">David L.</div><div class="text-[rgba(255,255,255,0.35)] text-xs">PM, CloudNine</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="t-slide">
+            <div class="card p-6 flex flex-col gap-5 h-full">
+              <div class="flex gap-0.5 text-[#f59e0b] text-sm">★★★★★</div>
+              <p class="text-[rgba(255,255,255,0.55)] text-sm leading-relaxed flex-1">"A rare developer who cares about both the code and the business outcome. Our conversion rate jumped 25% after the redesign he led. A true partner."</p>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl avatar-badge flex items-center justify-center text-sm font-bold text-white">E</div>
+                <div><div class="font-semibold text-white text-sm">Elena R.</div><div class="text-[rgba(255,255,255,0.35)] text-xs">CMO, GrowthLab</div></div>
+              </div>
+            </div>
+          </div>
+
         </div>
 
+        <!-- Dots -->
+        <div id="t-dots" class="flex justify-center gap-2 mt-8"></div>
       </div>
     </div>
   </section>
@@ -767,10 +1053,10 @@
   <section id="contact" class="py-28 px-6 bg-[#111527]">
     <div class="max-w-4xl mx-auto">
       <div class="reveal mb-4">
-        <span class="section-tag">Contact</span>
+        <span class="section-tag" data-i18n="contact.tag">Contact</span>
       </div>
       <div class="reveal mb-16">
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight">Let's Work Together</h2>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight" data-i18n="contact.title">Let's Work Together</h2>
       </div>
 
       <div class="grid md:grid-cols-2 gap-12 reveal">
@@ -813,22 +1099,25 @@
         </div>
 
         <!-- Contact form -->
-        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-4">
+        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-4" novalidate>
           <input type="hidden" name="_subject" value="New message from AMARXAN portfolio" />
           <div>
-            <label for="form-name" class="block text-xs text-[rgba(255,255,255,0.35)] mb-2 font-medium">Name</label>
-            <input id="form-name" type="text" name="name" required placeholder="John Doe" class="form-input" />
+            <label for="form-name" class="block text-xs text-[rgba(255,255,255,0.35)] mb-2 font-medium" data-i18n="form.name">Name</label>
+            <input id="form-name" type="text" name="name" required minlength="2" placeholder="John Doe" class="form-input" aria-describedby="err-name" />
+            <p id="err-name" class="form-error hidden"></p>
           </div>
           <div>
-            <label for="form-email" class="block text-xs text-[rgba(255,255,255,0.35)] mb-2 font-medium">Email</label>
-            <input id="form-email" type="email" name="email" required placeholder="you@example.com" class="form-input" />
+            <label for="form-email" class="block text-xs text-[rgba(255,255,255,0.35)] mb-2 font-medium" data-i18n="form.email">Email</label>
+            <input id="form-email" type="email" name="email" required placeholder="you@example.com" class="form-input" aria-describedby="err-email" />
+            <p id="err-email" class="form-error hidden"></p>
           </div>
           <div>
-            <label for="form-message" class="block text-xs text-[rgba(255,255,255,0.35)] mb-2 font-medium">Message</label>
-            <textarea id="form-message" name="message" required rows="5" placeholder="Tell me about your project..." class="form-input resize-none"></textarea>
+            <label for="form-message" class="block text-xs text-[rgba(255,255,255,0.35)] mb-2 font-medium" data-i18n="form.message">Message</label>
+            <textarea id="form-message" name="message" required minlength="10" rows="5" placeholder="Tell me about your project..." class="form-input resize-none" aria-describedby="err-message"></textarea>
+            <p id="err-message" class="form-error hidden"></p>
           </div>
           <button type="submit" class="btn-primary w-full justify-center text-sm py-3">
-            <span id="submit-label">Send Message</span>
+            <span id="submit-label" data-i18n="form.send">Send Message</span>
             <svg id="submit-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
           </button>
           <div id="form-msg" class="hidden text-center text-sm py-2"></div>
@@ -843,10 +1132,40 @@
   <footer class="border-t border-[rgba(255,255,255,0.06)] py-10 px-6">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
       <p class="text-sm font-bold text-white">AMARXAN</p>
-      <p class="text-[rgba(255,255,255,0.25)] text-xs">Designed & coded from scratch · Ulaanbaatar, Mongolia 🇲🇳 · 2025</p>
-      <a href="#hero" class="text-xs text-[rgba(255,255,255,0.3)] hover:text-[rgba(255,255,255,0.6)] transition-colors">↑ Back to top</a>
+      <p class="text-[rgba(255,255,255,0.25)] text-xs">Designed &amp; coded from scratch · Ulaanbaatar, Mongolia 🇲🇳 · <span id="footer-year">2025</span></p>
+      <a href="#hero" class="text-xs text-[rgba(255,255,255,0.3)] hover:text-[rgba(255,255,255,0.6)] transition-colors" data-i18n="footer.top">↑ Back to top</a>
     </div>
   </footer>
+
+  <!-- ═══════════════════════════════════════════
+       (9) PROJECT MODAL
+  ═══════════════════════════════════════════ -->
+  <div id="project-modal" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button id="modal-close" class="modal-close" aria-label="Close">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="modal-emoji" class="modal-emoji">🛒</div>
+      <span id="modal-badge" class="section-tag !mb-0">Web App</span>
+      <h3 id="modal-title" class="text-2xl font-bold text-white mt-4 mb-2">Project</h3>
+      <div class="flex items-center gap-3 text-xs text-[rgba(255,255,255,0.4)] mb-4">
+        <span id="modal-role">Developer</span><span>·</span><span id="modal-year">2024</span>
+      </div>
+      <p id="modal-desc" class="text-[rgba(255,255,255,0.6)] text-sm leading-relaxed mb-5"></p>
+      <div id="modal-tags" class="flex flex-wrap gap-1.5 mb-6"></div>
+      <div class="flex gap-3">
+        <a id="modal-live" href="#" target="_blank" rel="noopener" class="btn-primary flex-1 justify-center text-sm">Live Demo →</a>
+        <a id="modal-github" href="#" target="_blank" rel="noopener" class="btn-secondary flex-1 justify-center text-sm">GitHub →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       (3) SCROLL TO TOP
+  ═══════════════════════════════════════════ -->
+  <button id="scroll-top" aria-label="Scroll to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+  </button>
 
   <script src="script.js"></script>
 </body>
